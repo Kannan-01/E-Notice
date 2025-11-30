@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Sep 19, 2025 at 01:34 AM
+-- Generation Time: Nov 30, 2025 at 11:55 AM
 -- Server version: 9.1.0
 -- PHP Version: 8.3.14
 
@@ -39,14 +39,15 @@ CREATE TABLE IF NOT EXISTS `complaints` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `user_id` (`user_id`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `complaints`
 --
 
 INSERT INTO `complaints` (`id`, `user_id`, `title`, `description`, `category`, `department`, `status`, `created_at`) VALUES
-(3, 1, 'Projector not working', 'projector of classroom no 345 is not working properly. please fix this complaint immediately', 'Facility Issue', 'Computer Science', 'Pending', '2025-09-13 17:46:54');
+(6, 9, 'some issues with system', 'sytem error', 'Facility Issue', 'Computer Science', 'Resolved', '2025-10-20 13:31:48'),
+(3, 1, 'Projector not working', 'projector of classroom no 345 is not working properly. please fix this complaint immediately', 'Facility Issue', 'Computer Science', 'Resolved', '2025-09-13 17:46:54');
 
 -- --------------------------------------------------------
 
@@ -69,7 +70,7 @@ CREATE TABLE IF NOT EXISTS `events` (
   `status` enum('active','inactive') NOT NULL DEFAULT 'active',
   `posted_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `events`
@@ -78,7 +79,8 @@ CREATE TABLE IF NOT EXISTS `events` (
 INSERT INTO `events` (`id`, `event_title`, `event_description`, `event_date`, `event_time`, `event_venue`, `event_organized_by`, `event_target`, `event_department`, `event_poster`, `status`, `posted_at`) VALUES
 (1, 'Sample Event', '\r\nLorem ipsum dolor sit amet consectetur adipisicing elit. Velit quasi perferendis laboriosam eum magnam quibusdam reiciendis ipsum officiis, dignissimos tenetur maxime accusamus voluptate earum facere quisquam atque, numquam sequi asperiores.', '2025-09-17', '14:57:00', 'MBA seminar Hall', 'UG Department', 'All', 'fashion design', 'uploads/1757878015_Your paragraph text.jpg', 'inactive', '2025-09-14 19:26:55'),
 (2, 'Seminar On Topic', 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat corporis harum eum velit autem cum, impedit sint vel explicabo amet voluptas itaque ea at nihil deleniti doloribus eligendi rem officiis!', '2025-09-16', '13:00:00', 'Seminar Hall', 'CS Department', 'All', 'Computer Science', 'uploads/1757957398_pexels-kalamar-istvan-norbert-314766-980808.jpg', 'inactive', '2025-09-15 17:29:58'),
-(3, 'Tech Fest 2025 – Code Carnival', 'The Department of Computer Science is organizing Tech Fest 2025, featuring coding competitions, hackathons, and project exhibitions. Students are invited to showcase their technical skills.\r\n\r\nDate:', '2025-09-23', '10:35:00', 'College Auditorium', 'Computer Science Association', 'Students', 'Computer Science', 'uploads/1758240088_istockphoto-1164697932-612x612.jpg', 'active', '2025-09-19 00:01:28');
+(3, 'Tech Fest 2025 – Code Carnival', 'The Department of Computer Science is organizing Tech Fest 2025, featuring coding competitions, hackathons, and project exhibitions. Students are invited to showcase their technical skills.\r\n\r\nDate:', '2025-09-23', '10:35:00', 'College Auditorium', 'Computer Science Association', 'Students', 'Computer Science', 'uploads/1758240088_istockphoto-1164697932-612x612.jpg', 'inactive', '2025-09-19 00:01:28'),
+(4, 'Inter-College Coding Competition – Demogorgan Debuggers 2025', 'The Department of Computer Applications, KMM College of Arts and Science, Thrikkakara, proudly presents an Inter-College Coding Competition – Demogorgan Debuggers 2025, to be held on 15th November 2025.', '2025-10-31', '09:30:00', 'Main Auditorium, KMM College of Arts and Science, Thrikkakara', 'Computer Science Association', 'All', 'All', 'uploads/1761609086_DD2 POSTER.jpg', 'active', '2025-10-27 23:51:26');
 
 -- --------------------------------------------------------
 
@@ -132,7 +134,7 @@ CREATE TABLE IF NOT EXISTS `holidays` (
   `status` enum('active','inactive') NOT NULL DEFAULT 'active',
   `posted_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `holidays`
@@ -145,7 +147,7 @@ INSERT INTO `holidays` (`id`, `title`, `description`, `holiday_date`, `start_dat
 (4, 'Onam Holiday', 'Public holiday', NULL, '2025-09-15', '2025-09-15', 'Computer Science', 'all', 'inactive', '2025-09-13 05:42:11'),
 (5, 'onam holiday', 'holiday announcement', '2025-01-13', NULL, NULL, 'Computer Science', 'students', 'inactive', '2025-09-11 05:45:31'),
 (6, 'onam holiday', 'holiday announcement', '2025-09-14', NULL, NULL, 'Computer Science', 'students', 'inactive', '2025-01-13 05:51:17'),
-(7, 'Gandhi Jayanthi Holiday', 'The college will remain closed on October 2, 2025, in observance of Gandhi Jayanthi. Regular classes will resume on the next working day.', '2025-10-02', NULL, NULL, 'All', 'all', 'active', '2025-09-18 23:57:03');
+(7, 'Gandhi Jayanthi Holiday', 'The college will remain closed on October 2, 2025, in observance of Gandhi Jayanthi. Regular classes will resume on the next working day.', '2025-10-02', NULL, NULL, 'All', 'all', 'inactive', '2025-09-18 23:57:03');
 
 -- --------------------------------------------------------
 
@@ -159,28 +161,26 @@ CREATE TABLE IF NOT EXISTS `notices` (
   `title` varchar(255) DEFAULT NULL,
   `description` text,
   `department` varchar(100) DEFAULT NULL,
-  `target` enum('students','teachers','all') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'all',
+  `target` enum('student','teacher','all') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'all',
   `valid_from` date DEFAULT NULL,
   `valid_until` date DEFAULT NULL,
   `status` enum('active','inactive') NOT NULL DEFAULT 'active',
   `posted_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `notices`
 --
 
 INSERT INTO `notices` (`id`, `title`, `description`, `department`, `target`, `valid_from`, `valid_until`, `status`, `posted_at`) VALUES
-(13, 'hello testing', 'test', 'Computer Science', 'students', '2025-09-10', '2025-09-11', 'inactive', '2025-09-08 14:07:04'),
-(12, 'hello testing', 'test', 'Computer Science', 'students', '2025-09-10', '2025-09-11', 'inactive', '2025-09-08 13:59:25'),
-(26, 'Workshop on Web Development', 'A one-day workshop on Full Stack Web Development will be conducted on October 25, 2025, at the college auditorium. Students interested in web technologies are encouraged to participate. Registration is open at the department office.', 'Computer Science', 'students', '2025-09-19', '2025-09-25', 'active', '2025-09-18 23:51:34'),
-(27, 'Library Books Submission', 'Students are reminded to return all library books by September 30, 2025, to avoid late fees. Books can be submitted at the circulation desk during working hours.', 'Computer Science', 'students', '2025-09-19', '2025-09-30', 'active', '2025-09-18 23:54:02'),
-(21, 'Targetted all department ', 'asdasasd', 'Business Administration', 'all', '2025-09-15', '2025-09-17', 'inactive', '2025-09-08 15:20:03'),
+(26, 'Workshop on Web Development', 'A one-day workshop on Full Stack Web Development will be conducted on October 25, 2025, at the college auditorium. Students interested in web technologies are encouraged to participate. Registration is open at the department office.', 'Computer Science', '', '2025-09-19', '2025-09-25', 'inactive', '2025-09-18 23:51:34'),
+(27, 'Library Books Submission', 'Students are reminded to return all library books by September 30, 2025, to avoid late fees. Books can be submitted at the circulation desk during working hours.', 'Computer Science', '', '2025-09-19', '2025-09-30', 'inactive', '2025-09-18 23:54:02'),
+(34, 'Workshop on Artificial Intelligence', 'The Department of Computer Applications is organizing a one-day workshop on Artificial Intelligence and Machine Learning on 2nd November 2025 at the college auditorium. Interested students are requested to register before 30th October 2025.', 'Computer Science', 'all', '2025-10-26', '2025-10-30', 'active', '2025-10-26 12:04:51'),
 (23, 'sdnabsdbakssadb', 'asvjhhvasdd', 'Fashion Design', 'all', '2025-09-10', '2025-09-18', 'inactive', '2025-09-08 15:24:25'),
-(24, 'Exam Notification', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit, veniam architecto molestiae consequuntur aspernatur nulla minima harum quasi iste sunt. Hic nihil illum recusandae numquam a tempora assumenda alias aut.', 'Computer Science', 'students', '2025-09-14', '2025-09-16', 'inactive', '2025-09-13 05:44:07'),
-(25, 'Sample text Notice', 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt porro modi unde numquam, magni aspernatur odit ipsa ea ex distinctio perspiciatis eius nam officiis enim, deleniti reiciendis voluptatibus? Quidem, obcaecati.', 'Computer Science', 'all', '2025-09-15', '2025-09-17', 'inactive', '2025-09-14 05:27:15'),
-(28, 'Campus Placement Drive – Infosys', 'Infosys will conduct a campus recruitment drive on October 12, 2025. Eligible final-year students are requested to register with the placement cell before October 5, 2025.', 'Computer Science', 'all', '2025-09-19', '2025-10-12', 'active', '2025-09-18 23:55:40');
+(24, 'Exam Notification', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Suscipit, veniam architecto molestiae consequuntur aspernatur nulla minima harum quasi iste sunt. Hic nihil illum recusandae numquam a tempora assumenda alias aut.', 'Computer Science', '', '2025-09-14', '2025-09-16', 'inactive', '2025-09-13 05:44:07'),
+(35, 'Library Fine Payment', 'Students with pending library fines are requested to clear their dues by 31st October 2025. Failure to do so may result in withholding of examination hall tickets.', 'All', 'all', '2025-10-26', '2025-10-31', 'active', '2025-10-26 12:05:26'),
+(33, 'College Reopening Date', 'This is to inform all students that the college will reopen on 1st November 2025 after the mid-semester break. Attendance from the reopening day will be strictly monitored.', 'All', 'all', '2025-10-26', '2025-10-31', 'active', '2025-10-26 12:03:59');
 
 -- --------------------------------------------------------
 
@@ -235,15 +235,15 @@ CREATE TABLE IF NOT EXISTS `subjects` (
 INSERT INTO `subjects` (`id`, `exam_id`, `subject_name`, `exam_date`, `session`, `status`) VALUES
 (1, 1, 'cloud computing', '2025-08-26', '', 'inactive'),
 (2, 2, 'Cloud', '2025-09-09', 'FN', 'inactive'),
-(3, 3, 'Data structure', '2025-10-15', 'FN', 'active'),
+(3, 3, 'Data structure', '2025-10-15', 'FN', 'inactive'),
 (4, 4, 'Cloud', '2025-09-10', 'FN', 'inactive'),
 (5, 5, 'Data structure', '2025-09-09', 'AN', 'inactive'),
 (6, 6, 'Cloud', '2025-09-09', 'AN', 'inactive'),
 (7, 7, 'Cloud', '2025-09-16', 'FN', 'inactive'),
 (8, 7, 'Data structure', '2025-09-17', 'FN', 'inactive'),
-(9, 8, 'Data Structures', '2025-09-23', '9:00 AM - 12:00 PM', 'active'),
-(10, 9, 'Database Management Systems', '2025-09-24', '9:00 AM - 12:00 PM', 'active'),
-(11, 10, 'Software Engineering', '2025-09-26', '1:00 PM - 4:00 PM', 'active');
+(9, 8, 'Data Structures', '2025-09-23', '9:00 AM - 12:00 PM', 'inactive'),
+(10, 9, 'Database Management Systems', '2025-09-24', '9:00 AM - 12:00 PM', 'inactive'),
+(11, 10, 'Software Engineering', '2025-09-26', '1:00 PM - 4:00 PM', 'inactive');
 
 -- --------------------------------------------------------
 
@@ -299,12 +299,12 @@ CREATE TABLE IF NOT EXISTS `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `avatar`, `role`, `status`, `email_notify`, `created_at`, `updated_at`) VALUES
-(9, 'Kannan KB', 'kbkannan2001@gmail.com', '$2y$10$A.Qe61snH62YBVp2FQ5lE.lDukmt168l.XP/R4wNQUDYd0ploLGPG', NULL, 'student', 'approved', 1, '2025-09-04 16:27:10', '2025-09-18 23:23:23'),
+(9, 'Kannan KB', 'kbkannan2001@gmail.com', '$2y$10$A.Qe61snH62YBVp2FQ5lE.lDukmt168l.XP/R4wNQUDYd0ploLGPG', 'uploads/1760967519_pexels-stephen-tettey-atsu-489006714-34107560.jpg', 'student', 'approved', 1, '2025-09-04 16:27:10', '2025-10-20 13:38:39'),
 (2, 'Jamin', 'jasmin@gmail.com', '$2y$10$zrNM/PCdh3eICsatgMC60uTnlhP85nNkb9x6zQ.9Emnr4xcU1KDdW', NULL, 'teacher', 'pending', 0, '2025-09-05 03:17:39', '2025-09-14 05:22:51'),
 (4, 'Fathima', 'fathima@gmail.com', '$2y$10$I7Da25099x.tjD8IhfNjx.WSQNpPCaPfuzMTJn.DMwjZIzus7Qo7W', NULL, 'student', 'approved', 0, '2025-09-05 08:35:28', '2025-09-18 23:22:32'),
-(1, 'Admin', 'admin@gmail.com', '$2y$10$HTJx8QK9JB6v8jSfFYA.N.wC7BW6rLuqV/Yg56Z4LGvmM4VeWVVWy', NULL, 'admin', 'approved', 0, '2025-09-05 09:28:02', '2025-09-18 23:23:34'),
+(1, 'Admin', 'admin@gmail.com', '$2y$10$HTJx8QK9JB6v8jSfFYA.N.wC7BW6rLuqV/Yg56Z4LGvmM4VeWVVWy', NULL, 'admin', 'approved', 0, '2025-09-05 09:28:02', '2025-10-20 13:40:57'),
 (6, 'Adarsh', 'adarsh@gmail.com', '$2y$10$U9jx7KYg38JfkyOcZ.yrxuI4XYUnWKcLboF9KyuhdQbkOPCSuY8zG', NULL, 'student', 'approved', 0, '2025-09-06 10:55:31', '2025-09-18 23:38:05'),
-(8, 'Sarah Thomson', 'sarah@gmail.com', '$2y$10$ZwzzhmcrUoeVpsPsIxZr..hKZWPrWCzcQ/r/wRqpNGpj.lGmeud06', NULL, 'teacher', 'approved', 1, '2025-09-14 03:17:55', '2025-09-18 23:22:58');
+(8, 'Sarah Thomson', 'sarah@gmail.com', '$2y$10$A.Qe61snH62YBVp2FQ5lE.lDukmt168l.XP/R4wNQUDYd0ploLGPG', NULL, 'teacher', 'approved', 1, '2025-09-14 03:17:55', '2025-10-20 07:33:50');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
